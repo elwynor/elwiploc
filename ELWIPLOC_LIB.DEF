@@ -1,0 +1,6 @@
+; Filename: ELWIPLOC_LIB.DEF
+LIBRARY ELWIPLOC.DLL
+; *** Visual Studio 2022 EXPORT ALIASES ONLY ***
+; IP-as-Location - Copyright (c) 2025 Elwynor Technologies
+EXPORTS
+    init__elwiploc=_init__elwiploc	@1

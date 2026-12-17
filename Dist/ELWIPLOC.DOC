@@ -1,0 +1,79 @@
+
+   ________                 __                 __  _
+  /  _/ _ \_______ ________/ /  ___  _______ _/ /_(_)__  ___
+ _/ // ___/___/ _ `(_-<___/ /__/ _ \/ __/ _ `/ __/ / _ \/ _ \
+/___/_/       \_,_/___/  /____/\___/\__/\_,_/\__/_/\___/_//_/
+
+                    version 0.2.3
+       Copyright (c) 2026 Elwynor Technologies
+
+
+ WHAT IS IP-AS-LOCATION?
+
+ IP-as-Location fills in the location field of users who connect over TCP/IP,
+ so an Internet BBS can show where callers are without asking them for an
+ address. It looks up the caller's IP address with the ipstack.com service and
+ shows the city and region. If the lookup fails, it shows the IP address.
+
+
+ COMMANDS
+
+ /iploc lists the users online with their location.
+
+
+ INSTALLATION
+
+ IP-as-Location needs the HTTP Client (GALHTTP), and GALSSL if the lookup
+ address is https. Install those first.
+ The Worldgroup 3.2 archive includes both. GALSSL also needs the Microsoft
+ Visual C++ Redistributable (x86). If you have the older ELWHTTP module,
+ remove it first.
+
+ Unzip the archive to your BBS directory, add the module to your menu,
+ configure the MSG file and start the BBS. Sign up at www.ipstack.com and put
+ your API key in IPSAPIKY.
+
+
+ CONFIGURATION
+
+ The lookup
+
+ IPSAPIKY  Your API key for ipstack.com.
+ LOC8IP    Look up the city and region of the caller's IP address.
+ DNSIP     If LOC8IP is off, or finds nothing, show the host name of the
+           address instead. Long names are cut to fit the field.
+ IPSBASE   The address of the lookup service. Keep the trailing /.
+ IPSQUERY  The query sent to the service. Leave it unless support asks you
+           to change it.
+ NATLINE   What to show in the location field for an internal (NAT) address,
+           which the service cannot look up.
+ NATLINE2  The same, for the country field.
+
+ Callers who do not connect over TCP/IP
+
+ ASKNONIP  Ask them for their location at login.
+ ASKIFFUL  Ask them even if the location field is already filled in.
+ MINLEN    The shortest location they may enter. 0 allows a blank.
+ MAXPFNLV  The highest profanity level allowed in what they type (0 to 3),
+           whatever the system setting is.
+
+ Privacy and exemptions
+
+ BLANKLOC  Clear the location field at logoff, so IP addresses are not kept.
+ IPLXKEY   Users holding this key are left alone.
+ XMASTER   Exempt MASTER key holders as well.
+
+ The prompts and messages users see can also be edited in the MSG file.
+
+
+ MODULE HISTORY
+
+ IP-as-Location was written by Rick Hadsall of Elwynor Technologies in 2021
+ for Worldgroup 3.2 and higher, and later ported to The Major BBS v10.
+
+
+ LICENSE
+
+ This project is licensed under the AGPL v3. Please see the LICENSE file for
+ more details.
+

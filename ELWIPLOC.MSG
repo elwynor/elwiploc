@@ -1,0 +1,182 @@
+LEVEL3 {Elwynor: IP-as-Location}
+
+ If you want to give people a key to make them
+ exempt from the IP-as-Location rules,
+ fill in this option. This won't affect folks
+ with a MASTER key.
+
+IPLXKEY {KEY DISABLED} S 15 Key for IP-as-Location exemption
+
+ This field is your personal access key to the
+ IPStack API service for locating IPs or pulling
+ DNS names if no location is returned.
+ 
+ Sign-up for a free account at www.ipstack.com
+ 
+IPSAPIKY {} S 50 API Key for IPStack.com REST API
+
+
+LEVEL4 {Elwynor: IP-as-Location}
+
+  This option will allow you to apply the IPLXKEY
+  setting to MASTER key holders. 
+  
+XMASTER {Exempt MASTER key holders too? NO} B (IPLXKEY=YES)
+
+  This option defines whether or not to prompt
+  a user with a blank location field for their
+  location when they connect by modem or other
+  non TCP/IP connection. If not, it will stay 
+  blank (or whatever is there).
+
+ASKNONIP {Ask non-TCP/IP users for their location at login? YES} B
+
+  This option defines whether or not to prompt
+  the non-TCP/IP user if their location field
+  is already filled in. This is useful for
+  users who never come in via TCP/IP and who
+  have set their field, but will be potentially
+  wrong for people who do come in via TCP/IP 
+  or have their field filled in by IP-as-Location
+
+ASKIFFUL {Ask non-TCP/IP users for location if field isn't blank? YES} B
+
+  This option defines whether or not to blank
+  out the city/state/zip Location field in the
+  account at hangup/logoff or not.  If not,
+  the system will leave the logged-in TCP/IP
+  address (or user-provided location) in the
+  user's account record.
+  
+  If the user is not on a TCP/IP channel, this
+  won't have any effect.
+
+BLANKLOC {Clear the city/state/zip field at logoff? YES} B 
+
+  This option specifies whether or not you want
+  the module to attempt to locate the TCP/IP
+  address.  Instead of showing 255.255.255.525 in
+  the field, it will try to show an approximate
+  location based upon the IP address.  If it 
+  cannot locate the IP, it will just store the IP,
+  unless you try to resolve the DNS name.
+  
+
+LOC8IP {Attempt to locate the IP address? YES} B
+
+  LOC8IP takes priority, but if that's NO or if
+  that fails, this setting determines whether 
+  you'd like the module to attempt to lookup
+  the HOST name associated with the IP address.
+  So instead of 255.255.255.255, you'd see for
+  some addresses things like: 
+    12-44-69-39.lightspeed.rlghnc.sbcglobal.net
+  
+  Note that long names will truncate to fit
+  Generally 29 characters is the limit
+  
+DNSIP {Attempt to resolve DNS name of IP? YES} B (LOC8IP=NO)
+
+  What's the minimum number of characters
+  you want the user to enter when typing in a
+  location? This helps to prevent garbage 
+  entries or attempts to "x" out of the prompt.
+  
+  Setting this to 0 allows them to leave it blank
+  
+MINLEN {Minimum length of Location string: 5} N 0 29
+
+  This allows you to set a maximum acceptable
+  profanity level for the location input. You may
+  tolerate profanity on your BBS at a higher level
+  in general with the PFCEIL configuration value, but
+  you may wish to avoid nasty entries here. 
+  
+  We recommend setting this to 0 or 1 (no or mild).
+  Maximum value is 3 for the BBS and for this value.
+  
+MAXPFNLV {Maximum profanity level for Location string: 0} N 0 3
+
+  This is the IPStack.com base URL
+  
+  Usually this is http://api.ipstack.com/
+  Leave the trailing / at the end!
+  
+IPSBASE {http://api.ipstack.com/} S 100 IP-as-Location: IPStack Base URL
+
+  This is the IPStack Query string
+  
+  You can tweak what comes back here, but the module
+  only really uses it in a fixed way, so leave it
+  unless customer support suggests otherwise.
+  
+IPSQUERY {format=1&hostname=1&fields=ip,hostname,country_code,country_name,region_code,region_name,city,zip} S 1000 IP-as-Location: IPStack Query String for URL
+
+  Sometimes you'll connect to your system from an internal
+  IP address (NAT from your router). This could be you testing,
+  you using your own system, or connections plumbed from internal
+  devices to your BBS.  If this is the case, the API will not 
+  return any information, of course! What do you want in the
+  location line in these instances? You could tell people it's
+  a NAT, or you could put the city, region of your BBS...
+  
+NATLINE {NAT Address} S 29 IP-as-Location: NAT IP Location String
+
+  Same as above, but for the country field
+  
+NATLINE2 {} S 29 IP-as-Location: NAT IP Country String
+
+LEVEL6 {Elwynor: IP-as-Location}
+
+LOGINLOC {
+Hi there %s!
+
+We'd love to share with users here and on Worldlink where you're from!
+Enter a string between %d and %d characters in length.
+Example: Munich, Bavaria, Germany or Raleigh, NC, USA 
+
+What's your location: } T IP-as-Location: Where are you from?
+
+TRYAGAIN {
+Sorry, that location won't fit. 
+Enter a new location between %d and %d characters: } T IP-as-Location: Try again
+
+TRYCLEAN {
+Naughty, naughty. Funny, but try a nicer one.
+
+Enter a clean location between %d and %d characters: } T IP-as-Location: Try again cleaner this time
+
+MMENU {[1;37m
+       [1;36m  IP-as-Location
+       [1;37m  ==============
+
+[1;36m L [1;37m... List users online w/ Locations
+[1;36m X [1;37m... Exit IP-as-Location
+
+IP-as-Location
+Choose one of the above options: } T IP-as-Location Menu
+
+SMENU {[1;37m
+IP-as-Location
+Choose ([36mL[37m, [36mX[37m, or [36m?[37m for menu): } T IP-as-Location Short Menu
+
+LEAVE {
+... Exiting IP-as-Location ...
+} T IP-as-Location Exit From Module
+
+NOGOOD {
+That is not a valid selection.
+} T IP-as-Location invalid menu selection
+
+UONHDR {
+Users Online:
+
+Chn Username                       Location
+--- ------------------------------ ------------------------------} T IP-as-Location Users Online Header
+
+UONLIN {
+%-3d %-30.30s %-30.30s} T IP-as-Location Users Online Line
+
+UONFTR {
+--- ------------------------------ ------------------------------
+} T IP-as-Location Users Online Footer
